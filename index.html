@@ -491,7 +491,22 @@ h1 .grad {
 }
 
 
+/* Social, in the footer. Quiet - these are proof the product exists, not a
+   call to action competing with the buy button. */
+.social { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+.social a { color: var(--muted); font-size: 12.5px; text-decoration: none; }
+.social a:hover { color: var(--ink); }
+
 /* --------------------------------------------------------------- video */
+/* In the hero, so traffic arriving from a Reel sees the clip it came for
+   before it sees anything else. Capped in width: full-bleed at desktop sizes
+   it pushes the buttons off the first screen, which trades one problem for a
+   worse one. */
+.hero-video { margin: 30px auto 0; padding: 0; max-width: 40em; }
+.hero-video figcaption {
+  color: var(--muted); font-size: 13px; margin-top: 10px; text-align: center;
+}
+
 .video-frame {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -829,6 +844,9 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 footer a { color: var(--muted); }
 footer .spacer { margin-left: auto; }
 </style>
+<!-- Meta Pixel. The id lives in pixel.js, once - see the note there.
+     Does nothing at all until that id is filled in. -->
+<script src="pixel.js" defer></script>
 </head>
 <body>
 
@@ -881,8 +899,44 @@ footer .spacer { margin-left: auto; }
            both give you a URL; nothing else on this page needs to change. -->
       <a class="btn glow" href="#try" id="buyBtn"><!--BUY-LINK-HERE-->Get Hush</a>
       <a class="btn ghost" href="install.html">Try it free</a>
-      <span class="price">The free version runs on the first 5 minutes of any sequence.</span>
+      <!--
+        🔴 The figure, in the hero, not only behind the toggle three screens
+        down. The page said "cancel any time" and "monthly plan" without ever
+        naming a number above the fold - which reads as a price being hidden,
+        and ad traffic that has to hunt for it mostly does not.
+
+        Written by the same script that writes the pricing card, from the one
+        MONTHLY constant, so the two can never disagree.
+      -->
+      <span class="price">
+        <b id="heroPrice">&pound;19/month</b> or <b id="heroPriceYear">&pound;190/year</b>
+        &middot; free on the first 5 minutes of any sequence.
+      </span>
     </div>
+
+    <!--
+      🔴 The video is IN the hero, not three screens down.
+
+      Most of the traffic this page is about to get arrives from a Reel. They
+      have already watched a clip of Hush working; landing on a wall of text
+      asks them to start again from the beginning. Showing the same thing
+      again, immediately, is the cheapest way to say "yes, this is that".
+
+      Nothing loads from YouTube until someone clicks. That is deliberate: a
+      normal embed contacts Google and sets cookies on every page view, which
+      would directly contradict the privacy page's claim that this site does
+      no tracking of its own. Click-to-play plus youtube-nocookie.com keeps
+      that true.
+
+      VIDEO-HERE - the YouTube id is data-yt below; the thumbnail and player
+      wire themselves up from it.
+    -->
+    <figure class="hero-video">
+      <div class="video-frame" id="videoFrame" data-yt="py0B9Ta23hk">
+        <div class="video-empty" id="videoEmpty">Demo video coming soon.</div>
+      </div>
+      <figcaption>Two minutes, on a real episode.</figcaption>
+    </figure>
   </div>
 </header>
 
@@ -1203,30 +1257,7 @@ footer .spacer { margin-left: auto; }
 </section>
 
 
-<section id="watch">
-  <div class="wrap">
-    <h2>Watch it run.</h2>
-    <p class="lede">
-      Two minutes, on a real episode: picking the mic tracks, saying what kind
-      of recording it is, and what the timeline looks like afterwards.
-    </p>
 
-    <!--
-      VIDEO-HERE - paste the YouTube video id (the part after v=) into
-      data-yt below and the thumbnail and player wire themselves up.
-
-      Nothing loads from YouTube until someone clicks. That is deliberate: a
-      normal embed contacts Google and sets cookies on every page view, which
-      would directly contradict the privacy page's claim that Hush's site does
-      no tracking. Click-to-play plus youtube-nocookie.com keeps that true.
-    -->
-    <figure class="demo" style="margin:0; padding:0; border:0; background:none">
-      <div class="video-frame" id="videoFrame" data-yt="py0B9Ta23hk">
-        <div class="video-empty" id="videoEmpty">Demo video coming soon.</div>
-      </div>
-    </figure>
-  </div>
-</section>
 
 <section id="try">
   <div class="wrap">
@@ -1387,6 +1418,19 @@ footer .spacer { margin-left: auto; }
     <a href="terms.html">Terms</a>
     <a href="privacy.html">Privacy</a>
     <a href="contact.html">Contact</a>
+  </div>
+  <!--
+    SOCIAL-HERE - put the real handles in and delete the ones you do not use.
+    Left as they are, these point at the site itself, which is harmless but
+    pointless; a link to an empty or non-existent profile is worse than no
+    link, because it is the first thing an ad audience checks to decide
+    whether a tool they have never heard of is a real product.
+  -->
+  <div class="wrap social">
+    <a href="https://www.youtube.com/@SOCIAL-HERE" rel="me noopener" target="_blank">YouTube</a>
+    <a href="https://www.instagram.com/SOCIAL-HERE" rel="me noopener" target="_blank">Instagram</a>
+    <a href="https://www.tiktok.com/@SOCIAL-HERE" rel="me noopener" target="_blank">TikTok</a>
+    <a href="mailto:hushextension@gmail.com">hushextension@gmail.com</a>
   </div>
   <div class="wrap" style="margin-top:16px; display:block">
     <p style="margin:0 0 8px; font-size:12.5px; max-width:52em">
@@ -1939,6 +1983,39 @@ function waveform(seed, segments, duration) {
    * already sends each to its own URL. Until then the checkout defaults to
    * annual, so a monthly buyer has one radio button to click.
    */
+
+  /*
+   * The hero figures, from the same two constants as the card below. A price
+   * typed into the hero separately is a price that is right on the day it is
+   * written and wrong the first time it changes - in the one place every
+   * visitor reads.
+   */
+  (function () {
+    var year = MONTHLY * (12 - MONTHS_FREE);
+    var hp = document.getElementById('heroPrice');
+    var hy = document.getElementById('heroPriceYear');
+    if (hp) hp.textContent = CURRENCY + MONTHLY + '/month';
+    if (hy) hy.textContent = CURRENCY + year + '/year';
+  })();
+
+  /*
+   * InitiateCheckout, on every route to the store.
+   *
+   * 🔴 Bound by CLASS and href, not to one button. There are two Get Hush
+   * buttons and the pricing card has a third, and a pixel wired to whichever
+   * one was remembered at the time undercounts in a way nothing reveals -
+   * the number is simply lower, and the ad that was working looks like it
+   * was not.
+   */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if (a.href.indexOf('lemonsqueezy.com') < 0 &&
+        a.href.indexOf('polar.sh') < 0) return;
+    if (window.hushTrack) {
+      hushTrack('InitiateCheckout', { content_name: 'Hush licence' });
+    }
+  });
 
   var sw = document.getElementById('billToggle');
   if (!sw) return;

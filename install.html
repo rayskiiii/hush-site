@@ -115,7 +115,25 @@ code {
   transition: background .15s ease, transform .15s ease;
 }
 .dl:hover { background: #b6f04a; transform: translateY(-1px); }
+.dl[hidden] { display: none; }
 .meta { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; }
+
+/* ---- the email gate ---- */
+.gate { display: block; }
+.gate[hidden] { display: none; }
+.gate-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.gate input[type="email"] {
+  flex: 1 1 16em; min-width: 0;
+  background: #101014; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: 13px 14px; font: inherit; font-size: 15px;
+  outline: none;
+}
+.gate input[type="email"]:focus { border-color: var(--neon); }
+.gate button.dl { border: 0; cursor: pointer; font-family: inherit; flex: 0 0 auto; }
+.gate-why { color: var(--muted); font-size: 13.5px; margin: 12px 0 0; max-width: 40em; }
+.gate-err { color: #ff87b7; font-size: 13.5px; margin: 10px 0 0; min-height: 1.3em; }
+.gate-ok { color: var(--neon); font-size: 14px; margin: 0 0 10px; font-weight: 650; }
 
 /* ---- numbered steps ---- */
 ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; max-width: 44em; }
@@ -166,6 +184,9 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 footer a { color: var(--muted); }
 footer .spacer { margin-left: auto; }
 </style>
+<!-- Meta Pixel. The id lives in pixel.js, once - see the note there.
+     Does nothing at all until that id is filled in. -->
+<script src="pixel.js" defer></script>
 </head>
 <body>
 
@@ -206,7 +227,32 @@ footer .spacer { margin-left: auto; }
 <section class="doc">
   <div class="wrap">
     <div class="get">
-      <a class="dl" id="dlBtn" href="downloads/Hush-1.0.0.zxp" download>Download Hush 1.0.0</a>
+      <!--
+        The email gate.
+
+        🔴 It FAILS OPEN. If ConvertKit is down, blocked by an extension, or
+        simply slow, the download still happens. A lead is worth something; a
+        download button that silently stops working because a third party had
+        a bad afternoon is worth a great deal less than nothing, because the
+        person leaves believing the product is broken and never says so.
+      -->
+      <form class="gate" id="dlGate" novalidate>
+        <div class="gate-row">
+          <input type="email" id="dlEmail" name="email" required
+                 autocomplete="email" spellcheck="false"
+                 placeholder="you@studio.com" aria-label="Your email address">
+          <button type="submit" class="dl" id="dlGo">Get the download</button>
+        </div>
+        <p class="gate-err" id="dlErr" role="alert"></p>
+        <p class="gate-why">
+          Where the setup guide and the licence key go. No list sharing, and
+          one click unsubscribes &mdash; see the
+          <a href="privacy.html">privacy notice</a>.
+        </p>
+      </form>
+
+      <p class="gate-ok" id="dlReady" hidden>Thanks &mdash; your download is ready.</p>
+      <a class="dl" id="dlBtn" href="downloads/Hush-1.0.0.zxp" download hidden>Download Hush 1.0.0</a>
       <p class="meta">
         <!--
           2022, not 2021. The manifest declares PPRO [22.0,99.9], and 22.0 IS
@@ -355,7 +401,94 @@ footer .spacer { margin-left: auto; }
 </footer>
 
 <script>
+/* ---------------------------------------------------------------------------
+   ConvertKit. Two ids, in one place.
+
+   The API key here is ConvertKit's PUBLIC key - the one their own embed forms
+   put in the page. It can only subscribe somebody to a form, which is exactly
+   what this does. Do not paste the secret key here; that one can read and
+   delete your whole list.
+
+   Left as placeholders, the form still works: the email is validated, the
+   download is released, and nothing is sent anywhere.
+--------------------------------------------------------------------------- */
+var CONVERTKIT = {
+  formId: 'CONVERTKIT-FORM-ID-HERE',
+  apiKey: 'CONVERTKIT-PUBLIC-KEY-HERE'
+};
+
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------------------------------------------------------------------------
+   The gate.
+
+   🔴 The download is released on a TIMER as well as on a reply.
+   ConvertKit answering is not a condition of anything: if it has not replied
+   within two seconds the file is released anyway, and if it replies later the
+   subscription still lands. The alternative - waiting on a third party before
+   handing over a file somebody has already asked for twice - turns their bad
+   day into ours.
+--------------------------------------------------------------------------- */
+(function () {
+  var form = document.getElementById('dlGate');
+  var input = document.getElementById('dlEmail');
+  var err = document.getElementById('dlErr');
+  var btn = document.getElementById('dlBtn');
+  var ready = document.getElementById('dlReady');
+  if (!form || !input || !btn) return;
+
+  /*
+   * Deliberately permissive. Every clever email regex rejects somebody's real
+   * address - new TLDs, plus-addressing, apostrophes - and the cost of a typo
+   * getting through is one bounced email, while the cost of a false reject is
+   * a customer who cannot download at all and has nobody to tell.
+   */
+  function looksLikeEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+
+  var released = false;
+  function release() {
+    if (released) return;
+    released = true;
+    form.hidden = true;
+    if (ready) ready.hidden = false;
+    btn.hidden = false;
+    if (window.hushTrack) hushTrack('Lead', { content_name: 'Hush free download' });
+    /* The click is what actually starts the file, and it is ours to make:
+       asking somebody to press a second button after they have already
+       pressed one is how a download gets abandoned on the last step. */
+    try { btn.click(); } catch (e) { /* the visible button is still there */ }
+    if (window.hushTrack) hushTrack('ViewContent', { content_name: 'Hush .zxp' });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = (input.value || '').trim();
+    if (!looksLikeEmail(email)) {
+      err.textContent = 'That does not look like an email address.';
+      input.focus();
+      return;
+    }
+    err.textContent = '';
+
+    setTimeout(release, 2000);          /* never wait longer than this */
+
+    if (!window.fetch ||
+        CONVERTKIT.formId === 'CONVERTKIT-FORM-ID-HERE' ||
+        CONVERTKIT.apiKey === 'CONVERTKIT-PUBLIC-KEY-HERE') {
+      return release();
+    }
+
+    fetch('https://api.convertkit.com/v3/forms/' + CONVERTKIT.formId + '/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ api_key: CONVERTKIT.apiKey, email: email })
+    })
+      .then(release)
+      .catch(release);
+  });
+})();
 
 /*
  * Keep the version on this page tied to what is actually published, rather than
@@ -387,7 +520,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
    * against a missing one would be the wrong trade.
    */
   function guard() {
-    if (!btn.href) return;
+    /* Only ever HIDES things. The gate is what reveals the button. */
+    if (!btn.getAttribute('href')) return;
     fetch(btn.href, { method: 'HEAD' })
       .then(function (r) {
         if (r.ok) return;
@@ -396,6 +530,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
         btn.style.color = '#9a9aa4';
         btn.style.cursor = 'default';
         btn.textContent = 'Download not published yet';
+        /*
+         * 🔴 And take the email gate down with it. Collecting an address in
+         * exchange for a file that is not there is worse than saying nothing:
+         * the person has paid the price and had the thing withheld, which is
+         * how a missing build turns into a complaint about being harvested.
+         */
+        var gate = document.getElementById('dlGate');
+        if (gate) gate.hidden = true;
+        btn.hidden = false;
         var m = document.getElementById('dlSize');
         if (m) {
           m.parentNode.innerHTML =

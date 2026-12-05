@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you &mdash; Hush</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Your Hush licence is on its way.">
+<!--
+  🔴 noindex, and it matters more than on a normal page. This page fires a
+  Purchase event on load. Left indexable, it gets crawled, linked and
+  bookmarked, and every one of those visits reports a sale that never
+  happened - which teaches the ad platform to find more people who do not buy.
+-->
+<meta name="robots" content="noindex,nofollow">
+
+<style>
+/* Same palette and furniture as the rest of the site. Duplicated deliberately:
+   a page people reach when something is already wrong should not depend on a
+   stylesheet loading from somewhere else. */
+:root {
+  --bg:      #0c0c0e;
+  --panel:   #17171b;
+  --line:    #27272d;
+  --ink:     #f2f2f4;
+  --muted:   #9a9aa4;
+  --live:    #7cb342;
+  --neon:    #a3e635;
+  --hot:     #ff2e7e;
+  --radius:  12px;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(56vw 40vw at 10% -8%, rgba(163,230,53,.10), transparent 62%),
+    radial-gradient(50vw 38vw at 94% 10%, rgba(255,46,126,.08), transparent 60%);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+a { color: inherit; }
+
+nav {
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(12,12,14,.82);
+  backdrop-filter: blur(8px);
+}
+nav .wrap { display: flex; align-items: center; gap: 28px; height: 62px; }
+.brand {
+  display: flex; align-items: center; gap: 9px;
+  font-weight: 650; letter-spacing: -.01em; text-decoration: none;
+  white-space: nowrap; flex: none;
+}
+.brand svg { display: block; flex: none; }
+nav a.link {
+  color: var(--muted); text-decoration: none; font-size: 14.5px;
+  white-space: nowrap; flex: none;
+}
+nav a.link:hover { color: var(--ink); }
+/* The download is the action on the page, so it reads as one. Accent colour
+   rather than a filled button, which would crowd a 62px bar on a phone. */
+nav a.link.cta { color: var(--neon); font-weight: 600; }
+nav a.link.cta:hover { color: #c9f66a; }
+nav .spacer { margin-left: auto; }
+@media (max-width: 720px) {
+  nav .wrap { gap: 18px; overflow-x: auto; scrollbar-width: none; }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav .spacer { display: none; }
+  nav a.link { font-size: 13.5px; }
+  .wrap { padding: 0 18px; }
+}
+
+header.doc { padding: 60px 0 30px; }
+h1 { font-size: clamp(32px, 5vw, 42px); letter-spacing: -.03em; margin: 0 0 10px; line-height: 1.08; }
+.lede { color: var(--muted); font-size: 18px; margin: 0; max-width: 40em; }
+
+main { padding-bottom: 30px; }
+section.doc { padding: 30px 0; border-top: 1px solid var(--line); }
+h2 { font-size: 20px; letter-spacing: -.015em; margin: 0 0 12px; }
+p { color: var(--muted); margin: 0 0 15px; max-width: 44em; }
+p:last-child { margin-bottom: 0; }
+b, strong { color: var(--ink); font-weight: 600; }
+ul { color: var(--muted); max-width: 44em; padding-left: 22px; margin: 0 0 15px; }
+li { margin-bottom: 10px; }
+
+/*
+ * The address is the point of the page, so it is large, selectable text as
+ * well as a link. A mailto: alone depends on the reader having a mail app
+ * configured - plenty of people live in a webmail tab and get nothing at all
+ * when they click one.
+ */
+.addr {
+  background:
+    radial-gradient(115% 85% at 12% 0%,   rgba(163,230,53,.13), transparent 58%),
+    radial-gradient(105% 85% at 92% 104%, rgba(255,46,126,.12), transparent 60%),
+    var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 26px;
+  max-width: 44em;
+  text-align: center;
+}
+.addr a {
+  font-size: clamp(19px, 3.4vw, 27px);
+  font-weight: 650;
+  letter-spacing: -.02em;
+  color: var(--ink);
+  text-decoration: none;
+  word-break: break-all;
+}
+.addr a:hover { color: var(--neon); }
+.addr .hint { font-size: 13.5px; color: var(--muted); margin: 12px 0 0; }
+
+.note {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 44em;
+}
+.note b { color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 34px 0 60px; color: var(--muted); font-size: 13.5px;
+}
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer a { color: var(--muted); }
+footer .spacer { margin-left: auto; }
+</style>
+
+<!-- Meta Pixel. The id lives in pixel.js, once - see the note there.
+     Does nothing at all until that id is filled in. -->
+<script src="pixel.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="30" height="14" viewBox="0 0 44 20" aria-hidden="true">
+        <path d="M2 10 L5 10 L7 4 L9 16 L11 7 L13 13 L15 10 L18 10"
+              fill="none" stroke="#7cb342" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 10 L29 10 L31 5 L33 15 L35 8 L37 12 L39 10 L42 10"
+              fill="none" stroke="#7cb342" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Hush
+    </a>
+    <span class="spacer"></span>
+    <a class="link" href="index.html#how">How it works</a>
+    <a class="link" href="index.html#try">Pricing</a>
+    <a class="link" href="index.html#faq">FAQ</a>
+    <a class="link cta" href="install.html">Download</a>
+  </div>
+</nav>
+
+<header class="doc">
+  <div class="wrap">
+    <h1>Thank you &mdash; you&rsquo;re in.</h1>
+    <p class="sub">
+      Your licence key is on its way by email, from the store rather than from
+      this page. It usually arrives within a minute.
+    </p>
+  </div>
+</header>
+
+<main>
+
+<section class="doc">
+  <div class="wrap">
+    <h2>What to do next</h2>
+    <ol class="steps">
+      <li>
+        <b>Find the email with your licence key.</b> If it is not there in a
+        few minutes, check spam &mdash; and if it still is not, email
+        <a href="mailto:hushextension@gmail.com">hushextension@gmail.com</a>
+        and we will sort it out by hand.
+      </li>
+      <li>
+        <b>Install Hush if you have not already.</b> The
+        <a href="install.html">download page</a> has the file and the three
+        steps. The same build runs free and licensed &mdash; there is no
+        separate paid download to fetch.
+      </li>
+      <li>
+        <b>Paste the key into the panel.</b> Open Hush in Premiere, expand
+        <b>Advanced</b>, and the licence box is at the bottom. The five-minute
+        limit lifts straight away.
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap">
+    <h2>If anything is wrong</h2>
+    <p>
+      Reply to the receipt, or email
+      <a href="mailto:hushextension@gmail.com">hushextension@gmail.com</a>.
+      A real person reads it. Refunds and billing are covered in the
+      <a href="terms.html">terms</a>.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Lake Media Ltd</span>
+    <span class="spacer"></span>
+    <a href="index.html">Hush</a>
+    <a href="install.html">Download</a>
+    <a href="mic-bleed.html">Mic bleed guide</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------------------------------------------------------------------------
+   The Purchase event.
+
+   🔴 The VALUE comes from the store, in the URL, not from a number typed here.
+   A hardcoded price is wrong the first time you discount, change plan, or sell
+   in another currency - and it is wrong silently, in the direction that makes
+   the ads look better than they are.
+
+   Both Lemon Squeezy and Polar can append order details to the redirect. Set
+   the post-purchase redirect to:
+
+       https://hushforpremiere.com/thanks.html?value=19&currency=GBP
+
+   ...or the store's own template variables for those two. With neither
+   present the event still fires, just without a value, which is enough for
+   Meta to count the conversion but not to optimise on revenue.
+--------------------------------------------------------------------------- */
+(function () {
+  function param(name) {
+    var m = new RegExp('[?&]' + name + '=([^&]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : null;
+  }
+
+  var data = { content_name: 'Hush licence' };
+  var value = parseFloat(param('value'));
+  if (isFinite(value) && value > 0) {
+    data.value = value;
+    data.currency = (param('currency') || 'GBP').toUpperCase();
+  }
+
+  if (window.hushTrack) hushTrack('Purchase', data);
+})();
+</script>
+
+</body>
+</html>
