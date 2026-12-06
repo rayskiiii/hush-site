@@ -6,7 +6,7 @@
  * 🔴 What is actually being tested is the FAILURE path.
  *
  * The happy path is obvious and will be noticed within a day of going live.
- * The one that matters is ConvertKit being slow, blocked by an ad blocker, or
+ * The one that matters is Kit being slow, blocked by an ad blocker, or
  * down: in every one of those the download must still happen. A gate that
  * quietly stops releasing the file when a third party has a bad afternoon
  * loses customers who never report it - they conclude the product is broken
@@ -43,7 +43,7 @@ var source = html.slice(open, close);
  * 🔴 The button and the confirmation start HIDDEN, as they do in the markup.
  *
  * The first version of this stub started everything visible, so the central
- * assertion - that a blocked ConvertKit still releases the download - passed
+ * assertion - that a blocked Kit still releases the download - passed
  * without release() ever running. A stub that begins in the state you are
  * trying to prove proves nothing.
  */
@@ -73,9 +73,7 @@ function run(opts) {
         document: { getElementById: function (id) { return els[id] || null; } },
         setTimeout: function (fn, ms) { timers.push({ fn: fn, ms: ms }); },
         hushTrack: function (e) { tracked.push(e); },
-        CONVERTKIT: opts.configured
-            ? { formId: '123456', apiKey: 'pk_test' }
-            : { formId: 'CONVERTKIT-FORM-ID-HERE', apiKey: 'CONVERTKIT-PUBLIC-KEY-HERE' },
+        KIT_FORM: opts.configured ? '10290161' : '',
         fetch: opts.noFetch ? undefined : function () {
             fetched++;
             if (opts.fetchMode === 'reject') return Promise.reject(new Error('blocked'));
@@ -85,9 +83,9 @@ function run(opts) {
     };
     sandbox.window = sandbox;
 
-    var fn = new Function('window', 'document', 'setTimeout', 'fetch', 'CONVERTKIT',
+    var fn = new Function('window', 'document', 'setTimeout', 'fetch', 'KIT_FORM',
                           'with (window) { ' + source + ' }');
-    fn(sandbox, sandbox.document, sandbox.setTimeout, sandbox.fetch, sandbox.CONVERTKIT);
+    fn(sandbox, sandbox.document, sandbox.setTimeout, sandbox.fetch, sandbox.KIT_FORM);
 
     els.dlEmail.value = opts.email;
     els.dlGate.onsubmit({ preventDefault: function () {} });
@@ -108,7 +106,7 @@ check('and nothing is sent', bad.fetched === 0);
 check('and the file stays behind the gate', bad.els.dlBtn.hidden === true);
 
 /*
- * 🔴 ConvertKit refusing, erroring or being blocked by an extension releases
+ * 🔴 Kit refusing, erroring or being blocked by an extension releases
  * the download anyway. This is the whole point of the gate's design.
  */
 /* Several turns, because the release runs off a rejected promise's catch -
@@ -119,7 +117,7 @@ function settle() {
 
 var blocked = run({ email: 'ray@studio.com', configured: true, fetchMode: 'reject' });
 settle().then(function () {
-    check('a blocked ConvertKit still releases the download',
+    check('a blocked Kit still releases the download',
           blocked.els.dlBtn.hidden === false);
     check('and the form gets out of the way', blocked.els.dlGate.hidden === true);
     check('and the file is actually started, not just offered',
@@ -146,7 +144,7 @@ settle().then(function () {
      * normal download page, not like a broken one.
      */
     var unset = run({ email: 'ray@studio.com', configured: false });
-    check('with no ConvertKit ids, nothing is sent', unset.fetched === 0);
+    check('with no form id, nothing is sent', unset.fetched === 0);
     check('and the download still works', unset.els.dlBtn.hidden === false);
 
     /* An old browser with no fetch is still somebody's browser. */
