@@ -53,6 +53,15 @@
 
 html { scroll-behavior: smooth; }
 
+/* 🔴 The nav is sticky and 62px tall, so an anchor scrolled to the top of the
+   window lands UNDERNEATH it. Every in-page link needs the target pushed down
+   by at least the nav's height, or it arrives with its first lines hidden -
+   which reads as the link being broken rather than as a layout detail.
+   Applied to the targets rather than with scroll-padding on html, because
+   scroll-padding also shifts keyboard scrolling and the two are not the same
+   thing. */
+#how, #watch, #try, #faq { scroll-margin-top: 86px; }
+
 /*
  * Two soft glows behind everything, fixed so they do not scroll away.
  * Painted on ::before rather than as a body background-image so the page
