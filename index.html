@@ -2013,10 +2013,35 @@ function waveform(seed, segments, duration) {
    * separate products, so the live variant has its own UUID - the test one
    * (be07f010...) looked identical and took no money.
    */
-  var BUY = {
-    monthly: 'https://gethush.lemonsqueezy.com/checkout/buy/6bc46346-7bcf-4f03-b95e-6f2b9f8c90d5',
-    annual:  'https://gethush.lemonsqueezy.com/checkout/buy/6bc46346-7bcf-4f03-b95e-6f2b9f8c90d5'
-  };
+  /*
+   * Polar, from December 2026. Lemon Squeezy stops processing on 31 March
+   * 2027 and promised nothing about its licence API outliving that.
+   *
+   * 🔴 THIS LINK AND licence.json MUST MOVE TOGETHER.
+   *
+   * This decides where somebody PAYS; licence.json decides which store the
+   * panel ASKS about their key. Change one without the other and a customer
+   * buys from Polar, pastes a perfectly good key, and is told it does not
+   * exist - having already been charged. There is no per-customer rollback.
+   *
+   * One link, both plans: the buyer picks monthly or annual on Polar's page,
+   * so the toggle here cannot send anyone to the wrong one.
+   */
+  var POLAR = 'https://buy.polar.sh/polar_cl_m6YindClfFdifW3fg0UACG8hvEIUZX474ffrf2QBwAW';
+  var LEMON = 'https://gethush.lemonsqueezy.com/checkout/buy/6bc46346-7bcf-4f03-b95e-6f2b9f8c90d5';
+
+  /*
+   * 🔴 THE SWITCH. Change LEMON to POLAR on the next line, and replace
+   * licence.json with licence.json.polar-ready, IN THE SAME UPLOAD.
+   *
+   * Left on Lemon Squeezy deliberately until then. The site is uploaded as a
+   * whole folder, so a half-finished state here is one careless drag away
+   * from being live - and a customer who buys from Polar while the panels
+   * still ask Lemon Squeezy is told their new key does not exist, after being
+   * charged for it. test/links.test.js fails if the two ever disagree.
+   */
+  var STORE = LEMON;
+  var BUY = { monthly: STORE, annual: STORE };
 
   /*
    * Both point at the same product checkout, which lists BOTH variants with
@@ -2055,6 +2080,9 @@ function waveform(seed, segments, duration) {
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
+    /* Both, while the changeover is in flight - an old tab or a cached page
+       can still carry a Lemon Squeezy link, and that click is a real
+       InitiateCheckout whichever store it lands on. */
     if (a.href.indexOf('lemonsqueezy.com') < 0 &&
         a.href.indexOf('polar.sh') < 0) return;
     if (window.hushTrack) {

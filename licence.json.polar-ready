@@ -1,0 +1,17 @@
+{
+  "provider": "polar",
+  "activate": "https://api.polar.sh/v1/customer-portal/license-keys/activate",
+  "validate": "https://api.polar.sh/v1/customer-portal/license-keys/validate",
+  "organisationId": "5238279e-5cc9-45ba-9b97-ada035334c38",
+  "benefitId": "727b50f9-6319-432c-8a38-f46d654265aa",
+
+  "_verified": "6 Dec 2026, against the LIVE store, not test mode: organisation id, benefit id and checkout link are all unchanged from the test-mode values. A real annual key was bought, activated, removed and re-activated through the panel; Polar's dashboard confirmed the activation slot being taken and released. Validate, activate and deactivate all answered as expected.",
+
+  "_rename_me": "This is the file to put in place of licence.json when the switch is thrown. It is kept under a different name so it cannot go live by accident during an upload.",
+
+  "_do_not_switch_until": "Both existing Lemon Squeezy customers are running 1.0.59 or later AND holding a Polar key. Earlier builds only understand Lemon Squeezy's answers and would read a valid Polar licence as a refusal. The switch reaches every panel at once and there is no per-customer rollback.",
+
+  "_and_at_the_same_time": "index.html's BUY link must already point at Polar. Where somebody pays and which store the panel asks about their key have to agree, or a paying customer is told their new key does not exist.",
+
+  "_rollback": "Put the Lemon Squeezy licence.json back and panels return to it on next launch. Keys issued by each store only validate against that store, so the two cannot usefully run in parallel for long."
+}
