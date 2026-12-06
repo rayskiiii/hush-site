@@ -402,20 +402,20 @@ footer .spacer { margin-left: auto; }
 
 <script>
 /* ---------------------------------------------------------------------------
-   ConvertKit. Two ids, in one place.
+   Kit (formerly ConvertKit).
 
-   The API key here is ConvertKit's PUBLIC key - the one their own embed forms
-   put in the page. It can only subscribe somebody to a form, which is exactly
-   what this does. Do not paste the secret key here; that one can read and
-   delete your whole list.
+   🔴 No API key. This posts to the form's own public endpoint - the same URL
+   Kit's embed code posts to - so there is no credential in this page at all.
 
-   Left as placeholders, the form still works: the email is validated, the
-   download is released, and nothing is sent anywhere.
+   The alternative was the v3 API with a public key, which Kit now marks
+   DEPRECATED in its own settings. Building the one path between an ad click
+   and a lead on an API its owner has already announced the end of is how you
+   discover, months later and silently, that the emails stopped arriving.
+
+   The id below is the form, not a secret: it is in the embed code of every
+   site that uses Kit.
 --------------------------------------------------------------------------- */
-var CONVERTKIT = {
-  formId: 'CONVERTKIT-FORM-ID-HERE',
-  apiKey: 'CONVERTKIT-PUBLIC-KEY-HERE'
-};
+var KIT_FORM = '10290161';   /* "Hush free download" */
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -474,16 +474,22 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
     setTimeout(release, 2000);          /* never wait longer than this */
 
-    if (!window.fetch ||
-        CONVERTKIT.formId === 'CONVERTKIT-FORM-ID-HERE' ||
-        CONVERTKIT.apiKey === 'CONVERTKIT-PUBLIC-KEY-HERE') {
-      return release();
-    }
+    if (!window.fetch || !KIT_FORM) return release();
 
-    fetch('https://api.convertkit.com/v3/forms/' + CONVERTKIT.formId + '/subscribe', {
+    /*
+     * Form-encoded, which makes this a "simple" cross-origin request: no
+     * preflight, so nothing to be blocked by one. Kit's own reply is CORS
+     * -restricted and fetch may well reject on reading it - that is fine and
+     * expected. The POST has already arrived by then, and the catch below
+     * releases the download either way.
+     */
+    var body = 'email_address=' + encodeURIComponent(email) +
+               '&email=' + encodeURIComponent(email);
+
+    fetch('https://app.kit.com/forms/' + KIT_FORM + '/subscriptions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ api_key: CONVERTKIT.apiKey, email: email })
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
     })
       .then(release)
       .catch(release);
