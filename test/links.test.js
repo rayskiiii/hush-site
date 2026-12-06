@@ -92,5 +92,51 @@ check('and that file is actually in downloads/',
       !!fallback && fs.existsSync(path.join(ROOT, fallback[1])),
       fallback ? fallback[1] : '');
 
+/*
+ * 🔴 Anchors have to clear the sticky nav.
+ *
+ * The nav is fixed to the top and 62px tall. An anchor scrolled to the top of
+ * the window therefore lands behind it, with its first lines hidden — which
+ * looks like a broken link rather than a layout detail. Every in-page target
+ * on the home page needs scroll-margin-top, and the value has to be at least
+ * the nav's own height.
+ */
+var navHeight = /nav \.wrap \{[^}]*height: (\d+)px/.exec(index);
+var margin = /scroll-margin-top: (\d+)px/.exec(index);
+check('in-page targets clear the sticky nav',
+      !!navHeight && !!margin && parseInt(margin[1], 10) >= parseInt(navHeight[1], 10),
+      (margin ? margin[1] : 'none') + ' against nav ' + (navHeight ? navHeight[1] : '?'));
+
+var targeted = margin ? /([^{]+)\{ scroll-margin-top/.exec(index)[1] : '';
+['#how', '#watch', '#try', '#faq'].forEach(function (id) {
+    check('  ' + id + ' is among them', targeted.indexOf(id) >= 0);
+});
+
+/*
+ * 🔴 Where somebody PAYS and which store the panel ASKS about their key have
+ * to be the same store.
+ *
+ * index.html's BUY link decides the first; licence.json decides the second.
+ * Change one without the other and a customer buys from Polar, pastes a
+ * perfectly good key, and is told it does not exist - after being charged.
+ * There is no per-customer rollback, so this is checked rather than
+ * remembered.
+ */
+/* The line that actually decides, not the constants declared beside it:
+   both stores' URLs are present on purpose so the switch is one word. */
+var buy = /var STORE = (\w+);/.exec(index);
+if (buy) {
+    var which = new RegExp('var ' + buy[1] + " = '([^']+)'").exec(index);
+    buy = which || null;
+}
+if (!buy) buy = /monthly: '([^']+)'/.exec(index);
+var store = JSON.parse(fs.readFileSync(path.join(ROOT, 'licence.json'), 'utf8'));
+var buyHost = buy ? (buy[1].indexOf('polar.sh') >= 0 ? 'polar' : 'lemonsqueezy') : '?';
+var keyHost = /polar\.sh/.test(store.activate || '') ? 'polar' : 'lemonsqueezy';
+
+check('the checkout and the licence server are the same store',
+      buyHost === keyHost,
+      'buy -> ' + buyHost + ', licence.json -> ' + keyHost);
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed\n');
 process.exit(fail ? 1 : 0);
