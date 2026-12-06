@@ -1,0 +1,15 @@
+{
+  "provider": "polar",
+  "activate": "https://api.polar.sh/v1/customer-portal/license-keys/activate",
+  "validate": "https://api.polar.sh/v1/customer-portal/license-keys/validate",
+  "organisationId": "5238279e-5cc9-45ba-9b97-ada035334c38",
+  "benefitId": "727b50f9-6319-432c-8a38-f46d654265aa",
+
+  "_checkout": "https://buy.polar.sh/polar_cl_m6YindClfFdifW3fg0UACG8hvEIUZX474ffrf2QBwAW",
+
+  "_this_is_staged_not_live": "Rename this over licence.json to move every panel to Polar on its next launch. Do NOT upload it until a real key has been bought and activated in an installed .zxp - the switch takes effect everywhere at once and there is no per-customer rollback. Everyone must also be on 1.0.59 or later first: earlier builds only understand Lemon Squeezy's answers and would read a valid Polar licence as a refusal.",
+
+  "_test_mode_warning": "Checked 30 Nov 2026: the Polar checkout renders 'Lake Media is in test mode'. VERIFY BEFORE GOING LIVE that the organisation and benefit IDs above are the same once test mode is switched off, and that keys issued in test mode validate against api.polar.sh rather than sandbox-api.polar.sh. Lemon Squeezy kept test and live as separate records with different UUIDs, and that nearly shipped. Do not assume Polar behaves the same way OR differently - check.",
+
+  "_rollback": "Put the Lemon Squeezy licence.json back and panels return to it on next launch. Keys issued by each store only validate against that store, so do not run the two in parallel longer than a changeover needs."
+}

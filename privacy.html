@@ -130,8 +130,40 @@ footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 footer a { color: var(--muted); }
 footer .spacer { margin-left: auto; }
 </style>
-<!-- Meta Pixel. The id lives in pixel.js, once - see the note there.
-     Does nothing at all until that id is filled in. -->
+<style>
+/* Cookie banner. Deliberately plain and deliberately NOT a full-screen
+   blocker: a wall between a visitor and the thing they came for is how a
+   consent prompt turns into a bounce. Decline is the same size and the same
+   click-count as Accept, because a banner where refusing is harder than
+   agreeing is not consent either. */
+.consent {
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 9999;
+  max-width: 44em; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: #17171b; color: #f2f2f4;
+  border: 1px solid #3a3a44; border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+  font-size: 13.5px; line-height: 1.5;
+}
+.consent p { margin: 0; flex: 1 1 18em; }
+.consent a { color: #a3e635; }
+.consent-btns { display: flex; gap: 8px; flex: 0 0 auto; }
+.consent button {
+  font: inherit; font-size: 13px; cursor: pointer;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid #3a3a44;
+}
+.consent-no { background: transparent; color: #f2f2f4; }
+.consent-no:hover { border-color: #6a6a74; }
+.consent-yes { background: #a3e635; color: #10210a; border-color: #a3e635; font-weight: 650; }
+.consent-yes:hover { background: #b6f04a; }
+</style>
+
+<!-- 🔴 consent.js FIRST. It is what starts pixel.js, and only once somebody
+     has agreed - so the order of these two lines is the difference between
+     asking permission and asking forgiveness. Both are inert until the pixel
+     id is filled in. -->
+<script src="consent.js" defer></script>
 <script src="pixel.js" defer></script>
 </head>
 <body>
@@ -161,7 +193,7 @@ footer .spacer { margin-left: auto; }
 <header class="doc">
   <div class="wrap">
     <h1>Privacy</h1>
-    <p class="updated">Last updated 21 August 2026</p>
+    <p class="updated">Last updated 6 December 2026</p>
   </div>
 </header>
 
@@ -182,12 +214,17 @@ footer .spacer { margin-left: auto; }
 
 <section class="doc">
   <div class="wrap">
-    <h2>There is no analytics or telemetry</h2>
+    <h2>There is no analytics or telemetry in the extension</h2>
     <p>
       Hush does not track how you use it, does not report crashes
       automatically, and contains no analytics of any kind. It makes exactly
       <b>two</b> network requests, both described below, and neither one reports
       anything about you or your work.
+    </p>
+    <p class="note">
+      This section is about the <b>extension</b>. The website you are reading
+      is a separate thing and is covered further down &mdash; it can use
+      advertising cookies, but only if you agree to them.
     </p>
   </div>
 </section>
@@ -253,8 +290,69 @@ footer .spacer { margin-left: auto; }
   <div class="wrap">
     <h2>Email</h2>
     <p>
-      If you email support, that email is kept only as long as needed to help
-      you. It is not added to a mailing list.
+      If you email support, that message is kept only as long as needed to help
+      you, and the address is <b>not</b> added to any mailing list.
+    </p>
+    <p>
+      Downloading the free version is different, and is the one place this site
+      asks for something. You give an email address, and it goes to
+      <b>Kit</b> (formerly ConvertKit), who send the mail on our behalf. You
+      are then sent a confirmation email, and nothing further arrives unless
+      you click the link in it &mdash; so an address typed by mistake, or by
+      somebody else, never receives anything.
+    </p>
+    <p>
+      What you get is setup help and notice of new versions. Every email has a
+      one-click unsubscribe, which removes you permanently. We do not sell,
+      rent or share the list, and it is used for nothing but Hush.
+    </p>
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap">
+    <h2>This website</h2>
+    <p>
+      The site itself loads no tracking of any kind until you say yes. On your
+      first visit you are asked once, and <b>Decline</b> is a single click in
+      the same place as Accept.
+    </p>
+    <p>
+      If you accept, the site loads the <b>Meta pixel</b> &mdash; Facebook and
+      Instagram&rsquo;s advertising tag. It tells Meta that a browser visited
+      this site, which pages it saw, and whether it downloaded Hush or bought a
+      licence. That is how we can tell whether an advert led anywhere. It sets
+      cookies in your browser and sends your IP address and browser details to
+      Meta, who are a joint controller of that data and process it under
+      <a href="https://www.facebook.com/privacy/policy/" rel="noopener"
+         target="_blank">their own privacy policy</a>.
+    </p>
+    <p>
+      If you decline, none of it loads. Not a dormant copy, not a cookieless
+      version &mdash; the script is never fetched, so nothing is sent and no
+      cookie is set. Your choice is remembered in your own browser and nowhere
+      else.
+    </p>
+    <p>
+      The legal basis is your consent, under UK PECR and the UK GDPR. You can
+      withdraw it at any time with the <b>Cookie choices</b> link at the bottom
+      of any page, which is also how you grant it later if you declined. We use
+      no analytics beyond this &mdash; no Google Analytics, no heatmaps, no
+      session recording.
+    </p>
+    <p>
+      Two things happen whether or not you consent, because they are how the
+      web works rather than tracking: the site is served by <b>GitHub Pages</b>,
+      and the demo video is hosted by <b>YouTube</b>. The video is click&#8209;to&#8209;play
+      and uses youtube&#8209;nocookie.com, so YouTube hears nothing about you
+      unless you press play.
+    </p>
+    <p>
+      You have the right to access, correct or delete the personal data we hold
+      about you, and to complain to the <a href="https://ico.org.uk"
+      rel="noopener" target="_blank">Information Commissioner&rsquo;s Office</a>.
+      The data controller is Lake Media Ltd, 124&ndash;128 City Road, London
+      EC1V 2NX.
     </p>
   </div>
 </section>
@@ -283,10 +381,24 @@ footer .spacer { margin-left: auto; }
     <a href="mic-bleed.html">Mic bleed guide</a>
     <a href="terms.html">Terms</a>
     <a href="contact.html">Contact</a>
+    <a href="#" id="cookieLink">Cookie choices</a>
   </div>
 </footer>
 
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Withdrawing consent has to be as easy as giving it, so the choice is
+   reachable from every page rather than only on first visit. */
+(function () {
+  var c = document.getElementById('cookieLink');
+  if (!c) return;
+  c.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (window.hushConsent) window.hushConsent.reopen();
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -18,6 +18,19 @@
 
   if (!PIXEL_ID || PIXEL_ID === 'PIXEL-ID-HERE') return;
 
+  /*
+   * 🔴 Nothing below runs until the visitor has agreed.
+   *
+   * consent.js calls this back - immediately if they have already said yes,
+   * on the click if they say yes now, never if they decline. Loading the
+   * pixel first and "honouring the answer next time" is the usual shape of
+   * this, and it is not consent: the identifiers have already gone to Meta by
+   * the time anyone is asked, and Decline cannot call them back.
+   */
+  if (!window.hushConsent) return;             /* consent.js missing: stay off */
+  window.hushConsent.onGrant(start);
+
+  function start() {
   /* Meta's standard loader, unmodified. */
   !function (f, b, e, v, n, t, s) {
     if (f.fbq) return; n = f.fbq = function () {
@@ -43,4 +56,5 @@
       if (window.fbq) fbq('track', event, params || {});
     } catch (e) { /* never let a tracker break the page */ }
   };
+  }
 })();

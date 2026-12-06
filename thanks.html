@@ -145,8 +145,40 @@ footer a { color: var(--muted); }
 footer .spacer { margin-left: auto; }
 </style>
 
-<!-- Meta Pixel. The id lives in pixel.js, once - see the note there.
-     Does nothing at all until that id is filled in. -->
+<style>
+/* Cookie banner. Deliberately plain and deliberately NOT a full-screen
+   blocker: a wall between a visitor and the thing they came for is how a
+   consent prompt turns into a bounce. Decline is the same size and the same
+   click-count as Accept, because a banner where refusing is harder than
+   agreeing is not consent either. */
+.consent {
+  position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 9999;
+  max-width: 44em; margin: 0 auto;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding: 14px 16px;
+  background: #17171b; color: #f2f2f4;
+  border: 1px solid #3a3a44; border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45);
+  font-size: 13.5px; line-height: 1.5;
+}
+.consent p { margin: 0; flex: 1 1 18em; }
+.consent a { color: #a3e635; }
+.consent-btns { display: flex; gap: 8px; flex: 0 0 auto; }
+.consent button {
+  font: inherit; font-size: 13px; cursor: pointer;
+  padding: 8px 16px; border-radius: 8px; border: 1px solid #3a3a44;
+}
+.consent-no { background: transparent; color: #f2f2f4; }
+.consent-no:hover { border-color: #6a6a74; }
+.consent-yes { background: #a3e635; color: #10210a; border-color: #a3e635; font-weight: 650; }
+.consent-yes:hover { background: #b6f04a; }
+</style>
+
+<!-- 🔴 consent.js FIRST. It is what starts pixel.js, and only once somebody
+     has agreed - so the order of these two lines is the difference between
+     asking permission and asking forgiveness. Both are inert until the pixel
+     id is filled in. -->
+<script src="consent.js" defer></script>
 <script src="pixel.js" defer></script>
 </head>
 <body>
@@ -232,11 +264,23 @@ footer .spacer { margin-left: auto; }
     <a href="mic-bleed.html">Mic bleed guide</a>
     <a href="terms.html">Terms</a>
     <a href="privacy.html">Privacy</a>
+    <a href="#" id="cookieLink">Cookie choices</a>
   </div>
 </footer>
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Withdrawing consent has to be as easy as giving it, so the choice is
+   reachable from every page rather than only on first visit. */
+(function () {
+  var c = document.getElementById('cookieLink');
+  if (!c) return;
+  c.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (window.hushConsent) window.hushConsent.reopen();
+  });
+})();
 
 /* ---------------------------------------------------------------------------
    The Purchase event.
