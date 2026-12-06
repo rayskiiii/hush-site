@@ -1,5 +1,5 @@
 {
-  "version": "1.0.71",
+  "version": "1.0.72",
   "url": "https://hushforpremiere.com",
   "notes": "Free mode now starts where your audio starts rather than at the top of the timeline, so a sequence with a slate or an unused head no longer reports \"no speech detected\". A mic track that could not be cut is now said plainly at the end of the run instead of buried in the log, and a run that fails saves its analysis automatically. The panel tells you when a new version exists. Reset advanced to defaults, switches throughout, a readable presets list in the Hush theme, and tooltips that no longer collapse into a narrow column near the panel edge."
 }
