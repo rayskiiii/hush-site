@@ -1,6 +1,0 @@
-# thanks.html is noindex in its own head; this is the belt to that braces.
-User-agent: *
-Disallow: /thanks.html
-Allow: /
-
-Sitemap: https://hushforpremiere.com/sitemap.xml

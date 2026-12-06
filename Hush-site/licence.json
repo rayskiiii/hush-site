@@ -1,5 +1,0 @@
-{
-  "activate": "https://api.lemonsqueezy.com/v1/licenses/activate",
-  "validate": "https://api.lemonsqueezy.com/v1/licenses/validate",
-  "_why": "Hush looks this up at startup so the licence server can be moved without shipping a new build. Lemon Squeezy stops processing on 31 March 2027 and has promised nothing about the licence API outliving it; if these URLs stop answering, every paying customer falls through the 7-day grace window into demo. Change the two values here, upload, and every panel picks it up on next launch. Both must be https or the panel keeps using the pair compiled into it."
-}
