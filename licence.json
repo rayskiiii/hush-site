@@ -1,5 +1,23 @@
 {
+  "provider": "lemonsqueezy",
   "activate": "https://api.lemonsqueezy.com/v1/licenses/activate",
   "validate": "https://api.lemonsqueezy.com/v1/licenses/validate",
-  "_why": "Hush looks this up at startup so the licence server can be moved without shipping a new build. Lemon Squeezy stops processing on 31 March 2027 and has promised nothing about the licence API outliving it; if these URLs stop answering, every paying customer falls through the 7-day grace window into demo. Change the two values here, upload, and every panel picks it up on next launch. Both must be https or the panel keeps using the pair compiled into it."
+
+  "secondary": {
+    "provider": "polar",
+    "activate": "https://api.polar.sh/v1/customer-portal/license-keys/activate",
+    "validate": "https://api.polar.sh/v1/customer-portal/license-keys/validate",
+    "organisationId": "5238279e-5cc9-45ba-9b97-ada035334c38",
+    "benefitId": "727b50f9-6319-432c-8a38-f46d654265aa"
+  },
+
+  "_why_two": "New sales go through Polar; keys sold before that were issued by Lemon Squeezy and only Lemon Squeezy can validate them. From 1.0.78 the panel routes on the key's own format - Polar's keys carry a HUSH- prefix, Lemon Squeezy's are bare UUIDs - so both work at once and nobody has to do anything.",
+
+  "_why_lemonsqueezy_is_still_primary": "🔴 Deliberate. Every build ever shipped reads this file, and builds before 1.0.78 know nothing about 'secondary' - they take the primary and use it for everything. Naming Polar first would switch those builds wholesale and break every customer who has not yet updated. Primary stays Lemon Squeezy until no pre-1.0.78 build is in use. Routing is by provider rather than position, so flipping it later changes nothing else.",
+
+  "_when_to_flip": "Once the last Lemon Squeezy key is migrated or lapsed - and Lemon Squeezy stops processing on 31 March 2027 regardless - make Polar the primary and drop the secondary block.",
+
+  "_verified": "6-7 Dec 2026, against the LIVE Polar store: organisation id, benefit id and checkout link all unchanged from test mode. A real annual key was bought, activated, removed and re-activated through the panel; Polar's dashboard confirmed the activation slot being taken and released.",
+
+  "_rollback": "Delete the secondary block and panels fall back to Lemon Squeezy alone on next launch, which is exactly how they behaved before this change."
 }

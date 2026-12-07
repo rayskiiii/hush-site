@@ -2031,16 +2031,19 @@ function waveform(seed, segments, duration) {
   var LEMON = 'https://gethush.lemonsqueezy.com/checkout/buy/6bc46346-7bcf-4f03-b95e-6f2b9f8c90d5';
 
   /*
-   * 🔴 THE SWITCH. Change LEMON to POLAR on the next line, and replace
-   * licence.json with licence.json.polar-ready, IN THE SAME UPLOAD.
+   * 🔴 THIS AND licence.json MOVE TOGETHER, IN ONE UPLOAD.
    *
-   * Left on Lemon Squeezy deliberately until then. The site is uploaded as a
-   * whole folder, so a half-finished state here is one careless drag away
-   * from being live - and a customer who buys from Polar while the panels
-   * still ask Lemon Squeezy is told their new key does not exist, after being
-   * charged for it. test/links.test.js fails if the two ever disagree.
+   * This decides where somebody PAYS; licence.json decides which store the
+   * panel ASKS about their key. A customer who buys from Polar while the
+   * panels still ask Lemon Squeezy is told their new key does not exist,
+   * after being charged for it. test/links.test.js fails if the two ever
+   * name different stores.
+   *
+   * LEMON is kept above, unused, because keys it issued are still live: the
+   * panel routes those back to Lemon Squeezy by their format. See the legacy
+   * block in licence.json.
    */
-  var STORE = LEMON;
+  var STORE = POLAR;
   var BUY = { monthly: STORE, annual: STORE };
 
   /*
