@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!--
+    Profile picture version of the mark: four microphones, one has the floor.
+
+    🔴 Drawn for a CIRCULAR crop. YouTube, Instagram and most other profiles
+    cut a circle out of whatever square you upload, so anything in the corners
+    is lost and anything near the edge is clipped unevenly. The bars sit inside
+    a 640px-wide band in the middle of a 1024 square - about 62% - which stays
+    clear of the circle on every platform that does this slightly differently.
+
+    🔴 And for being SMALL. A profile picture is read at 32-48px in a comments
+    list. The site's two-waveform glyph has thin strokes and a gap between the
+    waves that both disappear at that size, turning into a smudge; the same
+    reason the favicon uses bars. Four fat bars keep their shape all the way
+    down, and the one lit bar still reads as "one of these is the one".
+
+    Background is flat rather than the site's gradient: a gradient behind a
+    shape this simple just muddies it once the circle crops the corners off,
+    which is where most of the gradient was.
+  -->
+  <rect width="1024" height="1024" fill="#0c0c0e"/>
+
+  <g>
+    <!-- quiet mic -->
+    <rect x="192" y="432" width="112" height="160" rx="56" fill="#3f6b30"/>
+    <!-- the one with the floor -->
+    <rect x="368" y="256" width="112" height="512" rx="56" fill="#a3e635"/>
+    <!-- quiet mic -->
+    <rect x="544" y="392" width="112" height="240" rx="56" fill="#3f6b30"/>
+    <!-- quiet mic -->
+    <rect x="720" y="456" width="112" height="112" rx="56" fill="#3f6b30"/>
+  </g>
+</svg>
