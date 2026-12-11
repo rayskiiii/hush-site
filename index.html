@@ -151,8 +151,38 @@ h1 {
   line-height: 1.04; letter-spacing: -.03em;
   margin: 0 0 18px;
 }
-.tagline { font-size: 19px; color: var(--muted); max-width: 33em; margin: 0 0 26px; }
+.tagline { font-size: 19px; color: var(--muted); max-width: 33em; margin: 0 0 18px; }
+.tagline + .tagline { margin-bottom: 22px; }
+/* The honest line. Set apart with a rule rather than a box: it is an aside in
+   the author's voice, not a feature callout, and dressing it as a badge would
+   make it read as marketing - which is the one thing it must not do. */
+.candid {
+  font-size: 16.5px; color: var(--ink); max-width: 33em;
+  margin: 0 0 26px; padding-left: 14px;
+  border-left: 2px solid var(--live);
+}
 .compat { font-size: 14px; color: var(--muted); margin: 0 0 30px; }
+
+/* ---- the problem section ---- */
+/* The SVG is drawn at 940px wide and scales down; width:100% with height
+   auto keeps the millisecond offsets proportional on a phone, which is the
+   whole point of the drawing. */
+.bleed-wrap { width: 100%; overflow: hidden; }
+.bleed-svg { width: 100%; height: auto; display: block; }
+h3.sub {
+  font-size: 17px; letter-spacing: -.01em; color: var(--ink);
+  margin: 34px 0 10px;
+}
+/* The turn from problem to product. Given a panel so the eye lands on it
+   after two screens of bad news. */
+.problem-close {
+  margin-top: 26px; padding: 18px 20px;
+  background: var(--panel); border: 1px solid var(--line);
+  border-left: 3px solid var(--neon); border-radius: 12px;
+  max-width: 44em;
+}
+.problem-close p { margin: 0; color: var(--muted); font-size: 16.5px; }
+.problem-close b { color: var(--ink); }
 
 .buy { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .btn {
@@ -918,13 +948,51 @@ footer .spacer { margin-left: auto; }
   <div class="wrap">
     <span class="badge"><b>Pr</b> Premiere Pro <span class="pill quiet">macOS</span></span>
 
+    <!--
+      🔴 PROBLEM FIRST, MECHANISM LATER.
+
+      This used to open with how Hush decides who is speaking - distance
+      rather than loudness. That is a good answer to "why is this better than
+      a noise gate", but it answers a question the reader has not asked yet.
+      Nothing above the fold told them what was wrong with their audio or what
+      their afternoon looked like without it.
+
+      The headline stays as it was. It was briefly replaced with "Stop muting
+      mics by hand", on the grounds that "cut in a minute" could be read as
+      long recordings processed quickly rather than your afternoon handed
+      back - but with the tagline below now naming the hand-muting outright,
+      that ambiguity is gone, and the original is the better line. The
+      imperative moved to the section where the page turns from problem to
+      product, which is where an instruction belongs.
+
+      The mechanism sentence is not gone, it moved to "How it works" and
+      "It knows spill from speech", where it is answering a sceptic who is
+      already interested.
+    -->
     <h1>Hours of multi-mic audio,<br><span class="grad">cut in a minute.</span></h1>
 
     <p class="tagline">
-      Podcasts, interviews, panels, roundtables &mdash; anything where several
-      microphones are running at once. Hush works out who is actually speaking,
-      from how far each voice travelled rather than how loud it is, then mutes
-      every other microphone and fades each edit.
+      Every microphone in the room hears everyone in the room. That bleed is
+      what makes multi-mic recordings sound hollow and far away &mdash; the
+      same voice arriving five times, milliseconds apart. Clearing it means
+      muting and unmuting every track, by hand, every time someone stops
+      talking.
+    </p>
+
+    <p class="tagline">
+      A two-hour, five-mic session is most of an afternoon. Hush does that
+      pass in about a minute, and leaves one clean voice where there were five
+      copies of the room.
+    </p>
+
+    <!--
+      🔴 Ray's own words, near enough verbatim, and they outperform anything
+      written for the purpose. Stated up front it reads as confidence rather
+      than hedging, and it sets the expectation the free five minutes has to
+      meet - which is the difference between a refund and a renewal.
+    -->
+    <p class="candid">
+      It will not be perfect. It is good enough that I stopped doing it by hand.
     </p>
 
     <!--
@@ -983,6 +1051,187 @@ footer .spacer { margin-left: auto; }
     </figure>
   </div>
 </header>
+
+<!--
+  🔴 THE PROBLEM, BEFORE THE PRODUCT.
+
+  Added because the page went straight from the hero into how Hush works,
+  which assumes the reader already agrees they have a problem worth solving.
+  Plenty of editors live with bleed for years without ever naming it - they
+  know the audio sounds "a bit far away" and do not know why.
+
+  Two costs, in this order: the sound, then the afternoon. The sound is what
+  they half-notice; the hours are what they actually pay.
+-->
+<section id="problem">
+  <div class="wrap">
+    <h2>Everyone&rsquo;s mic hears everyone.</h2>
+    <p class="lede">
+      Put five people round a table and you do not get five clean recordings.
+      You get the same conversation five times over, each copy arriving a few
+      milliseconds later than the last, at a slightly different distance,
+      through a slightly different part of the room.
+    </p>
+
+    <figure class="demo" style="margin:0">
+      <div class="bleed-wrap">
+        <svg class="bleed-svg" viewBox="0 0 940 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same syllable arriving on five microphones, up to fifteen milliseconds apart">
+<title>One voice, five times</title>
+<line x1="190" y1="18" x2="190" y2="286" stroke="#a3e635" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+<text x="0" y="44" fill="#9a9aa4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">A1</text>
+<text x="30" y="44" fill="#6c6c76" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Tom's mic</text>
+<line x1="150" y1="40" x2="914" y2="40" stroke="#2a2a31" stroke-width="1"/>
+<rect x="190.0" y="37.6" width="7" height="4.8" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="201.0" y="31.1" width="7" height="17.8" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="212.0" y="25.6" width="7" height="28.7" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="223.0" y="25.7" width="7" height="28.6" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="234.0" y="23.7" width="7" height="32.6" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="245.0" y="21.9" width="7" height="36.3" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="256.0" y="24.3" width="7" height="31.4" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="267.0" y="21.5" width="7" height="37.0" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="278.0" y="20.8" width="7" height="38.4" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="289.0" y="20.3" width="7" height="39.4" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="300.0" y="26.6" width="7" height="26.8" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="311.0" y="26.7" width="7" height="26.6" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="322.0" y="30.0" width="7" height="19.9" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="333.0" y="30.2" width="7" height="19.7" rx="2.5" fill="#a3e635" opacity="1"/>
+<rect x="344.0" y="37.6" width="7" height="4.8" rx="2.5" fill="#a3e635" opacity="1"/>
+<text x="369" y="44" fill="#a3e635" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600">the voice</text>
+<text x="0" y="100" fill="#9a9aa4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">A2</text>
+<text x="30" y="100" fill="#6c6c76" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Jess's mic</text>
+<line x1="150" y1="96" x2="914" y2="96" stroke="#2a2a31" stroke-width="1"/>
+<rect x="247.0" y="95.0" width="7" height="1.9" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="258.0" y="92.4" width="7" height="7.1" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="269.0" y="90.3" width="7" height="11.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="280.0" y="90.3" width="7" height="11.4" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="291.0" y="89.5" width="7" height="13.1" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="302.0" y="88.7" width="7" height="14.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="313.0" y="89.7" width="7" height="12.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="324.0" y="88.6" width="7" height="14.8" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="335.0" y="88.3" width="7" height="15.4" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="346.0" y="88.1" width="7" height="15.8" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="357.0" y="90.6" width="7" height="10.7" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="368.0" y="90.7" width="7" height="10.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="379.0" y="92.0" width="7" height="8.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="390.0" y="92.1" width="7" height="7.9" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="401.0" y="95.0" width="7" height="1.9" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<text x="426" y="100" fill="#8a8a94" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400">+3.8 ms</text>
+<text x="0" y="156" fill="#9a9aa4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">A3</text>
+<text x="30" y="156" fill="#6c6c76" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Sam's mic</text>
+<line x1="150" y1="152" x2="914" y2="152" stroke="#2a2a31" stroke-width="1"/>
+<rect x="293.5" y="151.2" width="7" height="1.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="304.5" y="149.1" width="7" height="5.9" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="315.5" y="147.3" width="7" height="9.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="326.5" y="147.3" width="7" height="9.4" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="337.5" y="146.6" width="7" height="10.8" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="348.5" y="146.0" width="7" height="12.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="359.5" y="146.8" width="7" height="10.3" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="370.5" y="145.9" width="7" height="12.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="381.5" y="145.7" width="7" height="12.7" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="392.5" y="145.5" width="7" height="13.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="403.5" y="147.6" width="7" height="8.8" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="414.5" y="147.6" width="7" height="8.8" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="425.5" y="148.7" width="7" height="6.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="436.5" y="148.8" width="7" height="6.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="447.5" y="151.2" width="7" height="1.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<text x="472" y="156" fill="#8a8a94" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400">+6.9 ms</text>
+<text x="0" y="212" fill="#9a9aa4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">A4</text>
+<text x="30" y="212" fill="#6c6c76" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Priya's mic</text>
+<line x1="150" y1="208" x2="914" y2="208" stroke="#2a2a31" stroke-width="1"/>
+<rect x="349.0" y="207.4" width="7" height="1.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="360.0" y="205.7" width="7" height="4.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="371.0" y="204.3" width="7" height="7.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="382.0" y="204.3" width="7" height="7.4" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="393.0" y="203.8" width="7" height="8.5" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="404.0" y="203.3" width="7" height="9.4" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="415.0" y="203.9" width="7" height="8.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="426.0" y="203.2" width="7" height="9.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="437.0" y="203.0" width="7" height="10.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="448.0" y="202.9" width="7" height="10.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="459.0" y="204.5" width="7" height="7.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="470.0" y="204.5" width="7" height="6.9" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="481.0" y="205.4" width="7" height="5.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="492.0" y="205.4" width="7" height="5.1" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="503.0" y="207.4" width="7" height="1.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<text x="528" y="212" fill="#8a8a94" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400">+10.6 ms</text>
+<text x="0" y="268" fill="#9a9aa4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="600">A5</text>
+<text x="30" y="268" fill="#6c6c76" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13">Guest mic</text>
+<line x1="150" y1="264" x2="914" y2="264" stroke="#2a2a31" stroke-width="1"/>
+<rect x="412.0" y="263.5" width="7" height="1.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="423.0" y="262.1" width="7" height="3.7" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="434.0" y="261.0" width="7" height="6.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="445.0" y="261.0" width="7" height="6.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="456.0" y="260.6" width="7" height="6.9" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="467.0" y="260.2" width="7" height="7.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="478.0" y="260.7" width="7" height="6.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="489.0" y="260.1" width="7" height="7.8" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="500.0" y="260.0" width="7" height="8.1" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="511.0" y="259.9" width="7" height="8.3" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="522.0" y="261.2" width="7" height="5.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="533.0" y="261.2" width="7" height="5.6" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="544.0" y="261.9" width="7" height="4.2" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="555.0" y="261.9" width="7" height="4.1" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<rect x="566.0" y="263.5" width="7" height="1.0" rx="2.5" fill="#6f9c4a" opacity="0.85"/>
+<text x="591" y="268" fill="#8a8a94" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400">+14.8 ms</text>
+</svg>
+      </div>
+      <figcaption>
+        One syllable, one speaker, five microphones. The delays are small
+        &mdash; a metre of air is about three milliseconds &mdash; and that is
+        exactly the problem: too close together to hear as echo, far enough
+        apart to hollow the voice out.
+      </figcaption>
+    </figure>
+
+    <p class="lede" style="margin-top:26px">
+      Played together, those copies fight. The result is the sound every
+      multi-mic editor knows and few can name: hollow, roomy, slightly distant,
+      as though the whole table were recorded from the doorway. It is not bad
+      mics or a bad room. It is five mics open at once.
+    </p>
+
+    <h3 class="sub">And then you fix it by hand</h3>
+    <p class="lede">
+      The cure has always been simple and miserable. Mute every microphone
+      that is not being spoken into, unmute it the moment that person starts,
+      and fade both ends so the room tone does not click. Then do it again at
+      the next turn. And the next.
+    </p>
+    <p class="lede">
+      On a two-hour conversation between five people that is several thousand
+      edits, and most of an afternoon. It is not difficult work. It is just
+      long, and it is the reason multi-mic episodes cost what they cost.
+    </p>
+
+  </div>
+</section>
+
+<!--
+  🔴 The turn. Its own section rather than a closing panel on the problem,
+  because this is where the page stops describing the job and starts offering
+  to do it - and an imperative heading reads as an instruction, which only
+  works once the reader agrees there is something to stop doing.
+-->
+<section id="solution">
+  <div class="wrap">
+    <h2>Stop muting mics by hand.</h2>
+    <p class="lede">
+      Hush does that whole pass in about a minute. The same decisions you
+      would make &mdash; who has the floor, where the edit falls, how long the
+      fade runs &mdash; taken from the audio itself rather than from your hand
+      on the keyboard.
+    </p>
+
+    <div class="problem-close">
+      <p>
+        It works on a <b>duplicate</b>, so the sequence you have been cutting
+        is untouched. Nothing is deleted: clips are muted, and one button
+        re-enables every one of them. If you do not like what it did, it costs
+        you a click to undo and nothing at all to find out.
+      </p>
+    </div>
+  </div>
+</section>
 
 <section id="how">
   <div class="wrap">
