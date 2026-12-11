@@ -12,7 +12,11 @@
    real money in misattributed ads.
 --------------------------------------------------------------------------- */
 (function () {
-  var PIXEL_ID = 'PIXEL-ID-HERE';
+  /* Dataset "Hush website", owned by the Lake Media Ltd business portfolio
+     (1638589523267059) and connected to ad account 1430531265819870. Meta now
+     calls this a Dataset ID in Events Manager; it is the same number fbq has
+     always wanted. */
+  var PIXEL_ID = '1488329672660916';
 
   window.hushTrack = function () {};          /* a no-op until proven otherwise */
 
