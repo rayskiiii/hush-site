@@ -3,6 +3,9 @@
   "activate": "https://api.lemonsqueezy.com/v1/licenses/activate",
   "validate": "https://api.lemonsqueezy.com/v1/licenses/validate",
 
+  "storeUrl": "https://buy.polar.sh/polar_cl_m6YindClfFdifW3fg0UACG8hvEIUZX474ffrf2QBwAW",
+  "_why_storeUrl": "🔴 WHERE TO BUY IS NOT WHERE TO VALIDATE. The website's Buy button moved to Polar in one edit; the panel's own 'Buy a licence' button did not, because it was a constant inside a build - so free-mode users kept being sent to Lemon Squeezy and one of them paid there on 15 Dec 2026. Both stores validate, so the key worked, but the money landed on the platform that stops processing on 31 March 2027 and the customer now has to be migrated by hand. From 1.0.80 the panel takes this field as the truth and its built-in value as a fallback, so the checkout can be moved for every installed copy without a release. Builds older than 1.0.80 ignore it and keep using whatever they shipped with.",
+
   "secondary": {
     "provider": "polar",
     "activate": "https://api.polar.sh/v1/customer-portal/license-keys/activate",
